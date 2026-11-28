@@ -554,7 +554,20 @@ var VIDEOS = {
  "ml-forest": "https://youtu.be/tz_SMtNTrzY",
  "q01-basics": "https://youtu.be/d7qlxw_VmZU",
  "q02-queries": "https://youtu.be/duxqjf2ywRo",
- "q03-groupby": "https://youtu.be/tlTF93yFSTE"
+ "q03-groupby": "https://youtu.be/tlTF93yFSTE",
+ "q04-ddl-dml": "https://youtu.be/irYlFWVODgU",
+ "q05-filters": "https://youtu.be/mVWHQ11m2EA",
+ "q06-joins": "https://youtu.be/T6CBUniKpkM",
+ "q07-text-numbers": "https://youtu.be/i6F_2z69HU0",
+ "q08-dates-nulls-case": "https://youtu.be/BpModm87fmU",
+ "q09-window": "https://youtu.be/vEKXEtgHICs",
+ "q10-subqueries-ctes": "https://youtu.be/uasRrezySvQ",
+ "q11-views-procs": "https://youtu.be/QfiiE0VLiKI",
+ "q12-performance": "https://youtu.be/pATB6mSuwn4",
+ "q13-ai-copilot": "https://youtu.be/E-xsL3zmCSI",
+ "qp1-data-audit": "https://youtu.be/CdryzzTSgYA",
+ "qp2-electronics": "https://youtu.be/3XEqBX7AerE",
+ "qp3-warehouse": "https://youtu.be/goev93Q5Mag"
 };
 
 var DOCS = 'projects/' + CONFIG.PROJECT_ID + '/databases/(default)/documents';

@@ -717,7 +717,7 @@ body.v4-home main.board > div > div > dl:first-child{display:none}
     f.parentNode.insertBefore(n,f.nextSibling)}
   function mobileMenu(){
     var m=document.querySelector("#nav-menu, #nav [role=menu], #nav .lg\\:hidden + div");
-    document.querySelectorAll("#nav a[href='#about']").forEach(function(a){if(a.closest(".hidden.lg\\:flex")||a.parentNode.querySelector(".v4-navm"))return;
+    document.querySelectorAll("a[href='#about']").forEach(function(a){if(a.closest(".hidden.lg\\:flex,footer,.v4,#v4-page")||a.parentNode.querySelector(".v4-navm"))return;
       [["#videos","Videos"],["#roadmaps","Roadmaps"]].forEach(function(x){var b=a.cloneNode(false);b.href=x[0];b.textContent=x[1];b.className=a.className+" v4-navm";a.parentNode.insertBefore(b,a)})})}
 
   /* ---------- install the app ---------- */
@@ -741,8 +741,9 @@ body.v4-home main.board > div > div > dl:first-child{display:none}
 
   /* ---------- run ---------- */
   var q=0;function soon(){if(q)return;q=requestAnimationFrame(function(){q=0;try{remember();page();home();coursePage();lessonShare();certShare();navLinks();footLinks();mobileMenu()}catch(e){}})}
-  window.addEventListener("hashchange",soon);window.addEventListener("storage",soon);
-  new MutationObserver(soon).observe(document.getElementById("root")||document.body,{childList:true,subtree:true});
+  window.addEventListener("hashchange",soon);window.addEventListener("popstate",soon);window.addEventListener("acl-route",soon);window.addEventListener("storage",soon);
+  new MutationObserver(soon).observe(document.body,{childList:true,subtree:true});
+  document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("[role=dialog] a.v4-navm");if(a)setTimeout(function(){document.dispatchEvent(new KeyboardEvent("keydown",{key:"Escape",bubbles:true}))},0)});
   soon();
 })();
 </script>

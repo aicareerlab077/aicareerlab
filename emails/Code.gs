@@ -28,8 +28,7 @@ var CONFIG = {
   INSTAGRAM: 'https://www.instagram.com/aicareerlab077.ai/',
   FROM_NAME: 'AI Career Lab team',
   EVERY_MINUTES: 30,          // how often the robot wakes up
-  MAX_PER_RUN: 20,            // emails per run. Kept small and slow so Gmail doesn't treat it as bulk mail (spam)
-  PAUSE_MS: 4000,             // wait between two emails
+  MAX_PER_RUN: 40,            // emails per run (Gmail allows about 100 a day for a free account)
   KEEP_FOR_ADMIN: 5,          // never use the last few emails of the day
   REMIND_AFTER_MIN: 60,       // study reminder goes out this long after the chosen time...
   REMIND_UNTIL_MIN: 300,      // ...but not later than this (then we skip that study time)
@@ -626,7 +625,6 @@ function run_(dry) {
       status.sent++;
       markSent_(j, now);
       if (j.bcId) bcCount[j.bcId] = (bcCount[j.bcId] || 0) + 1;
-      Utilities.sleep(CONFIG.PAUSE_MS);
     } catch (e) {
       Logger.log('Could not email %s (%s): %s', j.email, j.type, e);
       status.note = 'Last error: ' + String(e).slice(0, 150);
@@ -802,8 +800,7 @@ function firstName_(d) {
    ===================================================================== */
 
 function esc_(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-function link_(hash, tag) { return CONFIG.SITE_URL + (hash && hash !== 'home' ? '#' + hash : ''); }  // no tracking tags: spam filters dislike them
-function noEmoji_(s) { return String(s || '').replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}\u{200D}]/gu, '').replace(/\s{2,}/g, ' ').trim(); }
+function link_(hash, tag) { return CONFIG.SITE_URL + '?utm_source=email&utm_medium=email&utm_campaign=' + tag + (hash ? '#' + hash : ''); }
 function vidId_(u) { var m = String(u || '').match(/(?:youtu\.be\/|[?&]v=|\/embed\/|\/shorts\/)([\w-]{11})/); return m ? m[1] : ''; }
 function niceTime_(t) { var p = String(t || '19:00').split(':'), h = Number(p[0]); return (h % 12 || 12) + ':' + (p[1] || '00') + ' ' + (h < 12 ? 'AM' : 'PM'); }
 function dayList_(days) {
@@ -826,19 +823,20 @@ function richPara_(p) {
     if (!vid) return '';
     var cap = esc_(m[2] || 'Watch the video lesson'), href = link_(m[1], 'version');
     return '<!--txt:' + (m[2] || 'Watch the video lesson').replace(/-->/g, '') + ': ' + href + '-->' +
-      '<a href="' + href + '" style="color:#0b6b3a;font-weight:bold;text-decoration:underline">▶ ' + cap + '</a>';
+      '<a href="' + href + '" style="text-decoration:none;color:#f5c518"><img src="https://i.ytimg.com/vi/' + vid + '/hqdefault.jpg" width="488" alt="' + cap + '" style="display:block;width:100%;max-width:488px;border-radius:10px;border:2px solid #f5c518">' +
+      '<span style="display:block;padding-top:8px;font-weight:bold;font-size:15px">▶ ' + cap + '</span></a>';
   }
   m = p.match(/^\[image:\s*([\w.-]+\.(?:png|jpe?g|gif))\s*(?:\|\s*([^|\]]*))?(?:\|\s*([a-z0-9-]+))?\s*\]$/i);
   if (m) {
     var ih = m[3] ? link_(m[3], 'version') : CONFIG.SITE_URL, alt = esc_(m[2] || 'AI Career Lab');
     return '<!--txt:' + (m[2] || '').replace(/-->/g, '') + '-->' +
-      '<a href="' + ih + '"><img src="' + CONFIG.SITE_URL + 'img/' + m[1] + '" width="500" alt="' + alt + '" style="display:block;width:100%;max-width:500px;height:auto;border-radius:8px;border:0"></a>';
+      '<a href="' + ih + '"><img src="' + CONFIG.SITE_URL + 'img/' + m[1] + '" width="488" alt="' + alt + '" style="display:block;width:100%;max-width:488px;height:auto;border-radius:10px;border:0"></a>';
   }
   m = p.match(/^\[button:\s*([^|\]]+)\|\s*([a-z0-9-]+)\s*\]$/i);
   if (m) {
     var bl = link_(m[2], 'version');
     return '<!--txt:' + m[1].trim().replace(/-->/g, '') + ': ' + bl + '-->' +
-      '<a href="' + bl + '" style="display:inline-block;background:#f5c518;color:#1a1a1a;text-decoration:none;font-weight:bold;font-size:15px;padding:10px 18px;border-radius:8px">' + esc_(m[1].trim()) + '</a>';
+      '<a href="' + bl + '" style="display:inline-block;background:#f5c518;color:#0d1f17;text-decoration:none;font-weight:bold;font-size:15px;padding:11px 20px;border-radius:10px">' + esc_(m[1].trim()) + ' →</a>';
   }
   return esc_(p).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/\n/g, '<br>');
 }
@@ -847,7 +845,7 @@ function buildEmail_(j) {
   var c = j.course ? COURSES[j.course] : null, subject, title, paras = [], btn, btnLink, video = '', small = '';
   var first = j.first === 'there' ? '' : j.first;
   if (j.type === 'welcome') {
-    subject = (first ? first + ', welcome' : 'Welcome') + ' to AI Career Lab';
+    subject = (first ? first + ', welcome' : 'Welcome') + ' to AI Career Lab 🎉';
     title = 'Welcome' + (first ? ', ' + first : '') + '!';
     paras = [
       'You just joined a free place to learn Python, SQL, data analytics, machine learning and AI, explained from zero, in small steps.',
@@ -859,7 +857,7 @@ function buildEmail_(j) {
     video = VIDEOS.intro || '';
   } else if (j.type === 'course') {
     var L = j.lesson || { id: c.lessons[0][0], title: c.lessons[0][1], n: 1, of: c.lessons.length };
-    subject = 'You started ' + c.name + (first ? ', ' + first : '');
+    subject = 'You started ' + c.name + ' ' + (c.emoji || '🚀');
     title = 'Great start' + (first ? ', ' + first : '') + '!';
     paras = [
       'You opened <b>' + esc_(c.name) + '</b>. ' + esc_(c.blurb || ''),
@@ -871,7 +869,7 @@ function buildEmail_(j) {
     video = VIDEOS[L.id] || VIDEOS[j.course] || '';
   } else if (j.type === 'study') {
     var S = j.lesson;
-    subject = (first ? first + ', it' : 'It') + '\'s your study time';
+    subject = (first ? first + ', it' : 'It') + '\'s your study time ⏰';
     title = 'Your ' + c.name + ' time' + (first ? ', ' + first : '') + '!';
     paras = [
       'You planned to study <b>' + esc_(c.name) + '</b> at <b>' + niceTime_(j.plan.time) + '</b> today. There\'s still time, and even 10 minutes keeps your streak alive.',
@@ -881,7 +879,7 @@ function buildEmail_(j) {
     video = VIDEOS[S.id] || '';
     small = 'Your plan: ' + dayList_(j.plan.days) + ' at ' + niceTime_(j.plan.time) + '. To change it, press Change at the top of any lesson.';
   } else if (j.type === 'missyou') {
-    subject = (first ? first + ', your' : 'Your') + ' next lesson is waiting';
+    subject = (first ? first + ', your' : 'Your') + ' next lesson is waiting 👋';
     title = 'We miss you' + (first ? ', ' + first : '') + '!';
     paras = [
       'It has been ' + j.days + ' days since your last visit. ' + (j.topics ? 'You already finished <b>' + j.topics + ' lesson' + (j.topics === 1 ? '' : 's') + '</b>, so don\'t let that go cold.' : 'Your first lesson takes about 10 minutes.'),
@@ -889,7 +887,7 @@ function buildEmail_(j) {
     ];
     btn = 'Continue learning'; btnLink = link_('home', 'missyou');
   } else {
-    subject = noEmoji_(String(j.subject || 'New on AI Career Lab').replace(/\{first\}/g, first || 'there')) || 'New on AI Career Lab';
+    subject = String(j.subject || 'New on AI Career Lab').replace(/\{first\}/g, first || 'there');
     if (j.test) subject = '[TEST] ' + subject;
     title = 'Hi ' + (first || 'there') + ',';
     paras = String(j.body || '').replace(/\{first\}/g, first || 'there').split(/\n\s*\n/).map(richPara_).filter(Boolean);
@@ -897,20 +895,20 @@ function buildEmail_(j) {
   }
   var unsub = j.test || !j.uid ? CONFIG.SITE_URL : unsubUrl_(j.uid);
   var vid = vidId_(video);
-  /* Light, simple layout that looks like a personal email (dark, picture-heavy designs land in spam more often). */
   var html =
-    '<div style="background:#ffffff;padding:16px 8px;font-family:Arial,Helvetica,sans-serif;color:#222222">' +
-    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;margin:0 auto">' +
-    '<tr><td style="padding:4px 4px 14px;font-size:15px;font-weight:bold;color:#0b6b3a">AI Career Lab</td></tr>' +
-    '<tr><td style="padding:0 4px 6px;font-size:16px;line-height:1.6">' + esc_(title) + '</td></tr>' +
-    paras.map(function (p) { return '<tr><td style="padding:6px 4px;font-size:15px;line-height:1.6;color:#222222">' + p + '</td></tr>'; }).join('') +
-    (vid ? '<tr><td style="padding:6px 4px;font-size:15px"><a href="' + btnLink + '" style="color:#0b6b3a;font-weight:bold">▶ Watch the video lesson</a></td></tr>' : '') +
-    '<tr><td style="padding:14px 4px 6px"><a href="' + btnLink + '" style="display:inline-block;background:#f5c518;color:#1a1a1a;text-decoration:none;font-weight:bold;font-size:15px;padding:11px 20px;border-radius:8px">' + esc_(btn) + '</a></td></tr>' +
-    (small ? '<tr><td style="padding:6px 4px;color:#666666;font-size:13px;line-height:1.5">' + esc_(small) + '</td></tr>' : '') +
-    '<tr><td style="padding:16px 4px 8px;font-size:15px;line-height:1.6">Happy learning,<br>AI Career Lab team</td></tr>' +
-    '<tr><td style="padding:14px 4px 0;border-top:1px solid #eeeeee;color:#888888;font-size:12px;line-height:1.5">You get this because you have an account at AI Career Lab. ' +
-      'Don\'t want these emails? <a href="' + unsub + '" style="color:#888888">Unsubscribe</a></td></tr>' +
-    '</table></div>';
+    '<div style="background:#0d1f17;padding:24px 12px;font-family:Arial,Helvetica,sans-serif">' +
+    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:540px;margin:0 auto;background:#12291f;border-radius:14px;border:1px solid #1f4434">' +
+    '<tr><td style="padding:20px 26px 6px"><a href="' + CONFIG.SITE_URL + '"><img src="' + CONFIG.SITE_URL + 'img/email-logo.png" width="160" alt="AI Career Lab" style="display:block;width:160px;height:auto;border:0"></a></td></tr>' +
+    '<tr><td style="padding:6px 26px 4px;color:#ffffff;font-size:23px;font-weight:bold;line-height:1.3">' + esc_(title) + '</td></tr>' +
+    paras.map(function (p) { return '<tr><td style="padding:8px 26px;color:#d5e6dc;font-size:15px;line-height:1.6">' + p + '</td></tr>'; }).join('') +
+    (vid ? '<tr><td style="padding:12px 26px 4px"><a href="' + btnLink + '"><img src="https://i.ytimg.com/vi/' + vid + '/hqdefault.jpg" width="488" alt="Watch the video lesson" style="display:block;width:100%;max-width:488px;border-radius:10px;border:2px solid #f5c518"></a></td></tr>' : '') +
+    '<tr><td style="padding:18px 26px 8px"><a href="' + btnLink + '" style="display:inline-block;background:#f5c518;color:#0d1f17;text-decoration:none;font-weight:bold;font-size:16px;padding:13px 24px;border-radius:10px">' + esc_(btn) + ' →</a></td></tr>' +
+    (small ? '<tr><td style="padding:6px 26px;color:#9fb5a7;font-size:13px;line-height:1.5">' + esc_(small) + '</td></tr>' : '') +
+    '<tr><td style="padding:14px 26px 22px;color:#d5e6dc;font-size:14px;line-height:1.6">Happy learning,<br>AI Career Lab team<br>' +
+      '<a href="' + CONFIG.YOUTUBE + '" style="color:#f5c518">YouTube</a> · <a href="' + CONFIG.INSTAGRAM + '" style="color:#f5c518">Instagram</a></td></tr>' +
+    '</table>' +
+    '<p style="max-width:540px;margin:14px auto 0;color:#7f9c8d;font-size:12px;line-height:1.5;text-align:center">You get this because you have an account at AI Career Lab.<br>' +
+      'Don\'t want these emails? <a href="' + unsub + '" style="color:#a9c7b8">Unsubscribe</a></p></div>';
   var text = title + '\n\n' + paras.map(function (p) { var t = p.match(/^<!--txt:([\s\S]*?)-->/); if (t) return t[1]; return p.replace(/<br>/g, '\n').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>'); }).join('\n\n') +
     '\n\n' + btn + ': ' + btnLink + (small ? '\n\n' + small : '') + '\n\nHappy learning,\nAI Career Lab team\n\nUnsubscribe: ' + unsub + '\n';
   return { subject: subject, html: html, text: text };

@@ -142,13 +142,13 @@ button.danger{border-color:var(--bad);color:var(--bad)}
 .eb-pieces .h{font-size:12.5px;color:var(--mute)}
 .eb-pieces [data-p]{display:flex;align-items:center;gap:8px;padding:10px 12px;border:1px dashed var(--yel);border-radius:10px;background:var(--bg);cursor:grab;font-weight:600;font-size:13.5px;user-select:none}
 .eb-pieces [data-p]:hover{background:rgba(245,197,24,.08)}
-.eb-mail{background:#0d1f17;border-radius:12px;padding:18px 10px;font-family:Arial,Helvetica,sans-serif}
-.eb-sheet{max-width:540px;margin:0 auto;background:#12291f;border-radius:14px;border:1px solid #1f4434;padding:14px 0 6px}
-.eb-fixed{padding:6px 26px;color:#d5e6dc;font-size:15px;line-height:1.6;opacity:.75}
-.eb-fixed .lock{font-size:11px;color:#7f9c8d;font-family:system-ui,sans-serif;display:block}
-.eb-hi{color:#fff;font-size:23px;font-weight:bold;padding:4px 26px}
-.eb-block{position:relative;margin:2px 14px;padding:8px 12px;border:1px solid transparent;border-radius:10px;color:#d5e6dc;font-size:15px;line-height:1.6}
-.eb-block:hover,.eb-block:focus-within,.eb-open{border-color:rgba(245,197,24,.5)}
+.eb-mail{background:#fff;border-radius:12px;padding:18px 10px;font-family:Arial,Helvetica,sans-serif}
+.eb-sheet{max-width:560px;margin:0 auto;background:#fff;padding:6px 0}
+.eb-fixed{padding:6px 18px;color:#222;font-size:15px;line-height:1.6;opacity:.8}
+.eb-fixed .lock{font-size:11px;color:#999;font-family:system-ui,sans-serif;display:block}
+.eb-hi{color:#222;font-size:16px;padding:4px 18px}
+.eb-block{position:relative;margin:2px 6px;padding:8px 12px;border:1px solid transparent;border-radius:10px;color:#222;font-size:15px;line-height:1.6}
+.eb-block:hover,.eb-block:focus-within,.eb-open{border-color:#e0b400}
 .eb-dragging{opacity:.4}
 .eb-tools{display:none;position:absolute;top:-15px;right:8px;gap:4px;z-index:2;font-family:system-ui,sans-serif}
 .eb-block:hover .eb-tools,.eb-block:focus-within .eb-tools,.eb-open .eb-tools{display:flex}
@@ -156,13 +156,13 @@ button.danger{border-color:var(--bad);color:var(--bad)}
 .eb-tools button,.eb-grip{padding:2px 8px;font-size:12px;border-radius:6px;background:#1f4434;border:1px solid #2f5a45;color:#eef3ee;line-height:1.5}
 .eb-grip{cursor:grab;user-select:none}
 .eb-text{outline:none;min-height:1.6em;cursor:text}
-.eb-text:empty:before{content:"Write here…";color:#7f9c8d}
-.eb-name{background:rgba(245,197,24,.18);color:#f5c518;border-radius:5px;padding:0 5px;font-size:.9em}
+.eb-text:empty:before{content:"Write here…";color:#999}
+.eb-name{background:#fff3c4;color:#7a5c00;border-radius:5px;padding:0 5px;font-size:.9em}
 .eb-img{display:block;width:100%;max-width:488px;height:auto;border-radius:10px}
 .eb-vid{border:2px solid #f5c518}
-.eb-cap{color:#f5c518;font-weight:bold;padding-top:8px}
-.eb-btn{display:inline-block;background:#f5c518;color:#0d1f17;font-weight:bold;padding:11px 20px;border-radius:10px}
-.eb-link{font:12px system-ui,sans-serif;color:#7f9c8d;margin-top:4px}
+.eb-cap{color:#0b6b3a;font-weight:bold;text-decoration:underline}
+.eb-btn{display:inline-block;background:#f5c518;color:#1a1a1a;font-weight:bold;padding:10px 18px;border-radius:8px}
+.eb-link{font:12px system-ui,sans-serif;color:#999;margin-top:4px}
 .eb-panel{margin-top:10px;display:grid;gap:8px;background:#0d1f17;border:1px solid #f5c518;border-radius:10px;padding:12px;font-family:system-ui,sans-serif}
 .eb-panel label{display:grid;gap:4px;font-size:12.5px;color:var(--mute)}
 .eb-panel small{color:var(--mute)}
@@ -171,8 +171,8 @@ button.danger{border-color:var(--bad);color:var(--bad)}
 .eb-panel label.hide{display:none}
 .eb-gap{height:10px;margin:0 14px;border-radius:6px;transition:height .1s}
 .eb-gap.eb-hot{height:34px;background:rgba(245,197,24,.15);border:2px dashed #f5c518}
-.eb-end{min-height:14px;color:#7f9c8d;text-align:center;font:13px system-ui,sans-serif}
-.eb .em-bad{color:#ff7b7b;border:1px dashed #ff7b7b;border-radius:8px;padding:6px 8px;font-size:13px}
+.eb-end{min-height:14px;color:#999;text-align:center;font:13px system-ui,sans-serif}
+.eb .em-bad{color:#c62828;border:1px dashed #c62828;border-radius:8px;padding:6px 8px;font-size:13px}
 </style>
 <div class="card" id="emailsCard">
   <div class="em-top"><h2 style="margin:0">Emails to learners</h2><span class="em-status" id="emStatus">Checking the email robot…</span></div>
@@ -189,7 +189,7 @@ button.danger{border-color:var(--bad);color:var(--bad)}
   <h2>Send a "new version" email to every learner</h2>
   <div class="em-form">
     <label class="em-hint" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">Start from <select id="ebTpl" style="font:inherit;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)"><option value="v3">Version 3 launch email (9 courses + 31 videos)</option><option value="short">Short weekly update</option><option value="blank">Blank email</option></select></label>
-    <input id="emSubj" maxlength="150" value="{first}, 9 free courses + 31 video lessons are live 🚀" aria-label="Subject">
+    <input id="emSubj" maxlength="150" value="{first}, 9 free courses + 31 video lessons are live" aria-label="Subject">
     <textarea id="emBody" maxlength="5000" aria-label="Message" class="hide">[image: email-banner-v3.jpg | 9 free courses and 31 video lessons | home]
 
 Big week at AI Career Lab! Everything is still 100% free, and you still learn right in your browser, no installs.
@@ -221,19 +221,18 @@ Reply to this email and tell us which course you want next. We read every reply.
       <div class="eb-pieces" id="ebPieces">
         <div class="h">Drag a piece into the email (or tap it to add at the end)</div>
         <div data-p="text" draggable="true">✍️ Text</div>
-        <div data-p="logo" draggable="true">⬢ Logo</div>
         <div data-p="image" draggable="true">🖼️ Picture</div>
         <div data-p="video" draggable="true">▶️ Video</div>
         <div data-p="button" draggable="true">🟨 Button</div>
       </div>
       <div class="eb-mail"><div class="eb-sheet">
-        <div class="eb-fixed"><img src="https://aicareerlab077.github.io/aicareerlab/img/email-logo.png" alt="AI Career Lab" style="width:160px;display:block"><span class="lock">Always at the top</span></div>
+        <div class="eb-fixed" style="color:#0b6b3a;font-weight:bold;opacity:1">AI Career Lab<span class="lock">Always at the top</span></div>
         <div class="eb-hi">Hi <span class="eb-name">first name</span>,</div>
         <div id="ebCanvas"></div>
-        <div class="eb-fixed"><span class="eb-btn">See what's new →</span><br><br>Happy learning,<br>AI Career Lab team<br><span style="color:#f5c518;text-decoration:underline">YouTube</span> · <span style="color:#f5c518;text-decoration:underline">Instagram</span><span class="lock">Always at the bottom, with an unsubscribe link</span></div>
+        <div class="eb-fixed"><span class="eb-btn">See what's new</span><br><br>Happy learning,<br>AI Career Lab team<span class="lock">Always at the bottom, with an unsubscribe link</span></div>
       </div></div>
     </div>
-    <div class="em-hint">Click any text in the email to change it. Select words and press <b>B</b> for bold, or <b>+ Name</b> to put in each learner's first name. Hover a piece for its tools: drag ⠿ to move it, ✏️ to change it, 🗑 to remove it. Each learner sees their own first name (or "there" if we don&#39;t know it). Gmail allows about 100 emails a day, so a big list goes out over a few days.</div>
+    <div class="em-hint">Click any text in the email to change it. Select words and press <b>B</b> for bold, or <b>+ Name</b> to put in each learner's first name. Hover a piece for its tools: drag ⠿ to move it, ✏️ to change it, 🗑 to remove it. Each learner sees their own first name (or "there" if we don&#39;t know it). <b>To stay out of spam:</b> keep it short, use at most one picture, and no emojis in the subject (the robot removes them anyway). The robot sends about 20 emails every 30 minutes.</div>
     <div class="tools"><button id="emTest">Send a test to me</button><button class="main" id="emSend">Send to all learners</button></div>
     <div class="msg" id="emMsg"></div>
   </div>
@@ -305,8 +304,8 @@ Reply to this email and tell us which course you want next. We read every reply.
     var inner;
     if(b.t==="text")inner='<div class="eb-text" contenteditable="true" data-i="'+i+'">'+toHtml(b.v)+'</div>';
     else if(b.t==="image")inner='<img class="eb-img" src="'+SITE+"img/"+esc(b.f)+'" alt="'+esc(b.alt)+'" data-f="'+esc(b.f)+'">';
-    else if(b.t==="video")inner=D.v[b.id]?'<img class="eb-img eb-vid" src="https://i.ytimg.com/vi/'+D.v[b.id]+'/hqdefault.jpg" alt=""><div class="eb-cap">▶ '+esc(b.cap||"Watch the video lesson")+'</div>':'<div class="em-bad">This lesson has no video. Pick another one.</div>';
-    else inner='<span class="eb-btn">'+esc(b.text||"Open the site")+' →</span>';
+    else if(b.t==="video")inner=D.v[b.id]?'<div class="eb-cap">▶ '+esc(b.cap||"Watch the video lesson")+'</div>':'<div class="em-bad">This lesson has no video. Pick another one.</div>';
+    else inner='<span class="eb-btn">'+esc(b.text||"Open the site")+'</span>';
     var tools='<div class="eb-tools"><span class="eb-grip" title="Drag to move">⠿</span>'+(b.t==="text"?'<button type="button" data-do="bold" title="Bold (select words first)"><b>B</b></button><button type="button" data-do="name" title="Insert the learner\'s first name">+ Name</button>':'<button type="button" data-do="edit">✏️ Edit</button>')+
       '<button type="button" data-do="up" title="Move up">↑</button><button type="button" data-do="down" title="Move down">↓</button><button type="button" data-do="del" title="Remove">🗑</button></div>';
     var link=b.t!=="text"&&b.link?'<div class="eb-link">Opens: '+esc(TITLE[b.link]||b.link)+'</div>':b.t==="video"?'<div class="eb-link">Opens: '+esc(TITLE[b.id]||b.id)+'</div>':"";
@@ -384,7 +383,7 @@ Reply to this email and tell us which course you want next. We read every reply.
 
   /* if someone fills #emBody from elsewhere, rebuild */
   window.ACLBuilder={load:function(body){blocks=parse(body);open=-1;draw()}};
-  var TPL={"v3": {"s": "{first}, 9 free courses + 31 video lessons are live 🚀", "b": "[image: email-banner-v3.jpg | 9 free courses and 31 video lessons | home]\n\nBig week at AI Career Lab! Everything is still 100% free, and you still learn right in your browser, no installs.\n\n**What's new this week**\n\n🎓 **9 courses.** Python, Pandas & ML, SQL, Data Visualization, Python Charts, Power BI, ML Basics, ML Models and Generative AI.\n\n▶️ **31 video lessons.** Watch a short video at the top of a lesson, then run the code yourself.\n\n⏰ **Your own study plan.** Pick your days and time for each course, and we'll send one friendly reminder if you miss it.\n\n[video: q01-basics | New: SQL Section 1, Data and Database Basics]\n\nSQL is asked for in almost every data analyst job. Lesson 1 takes about 15 minutes, and you write real queries on a supermarket's sales data.\n\n[button: Start the SQL course | q01-basics]\n\n[video: ml-first | Build your first machine learning model]\n\nAlready doing Pandas & ML? Lessons 4 to 12 now have videos too, all the way to Random Forests.\n\n[button: Continue Pandas & ML | data]\n\n**Your 7-day challenge:** open any lesson, press \"Set a study time\", and finish 3 lessons before next Saturday. 💪\n\nReply to this email and tell us which course you want next. We read every reply."}, "short": {"s": "{first}, new this week at AI Career Lab 🎉", "b": "Here is what's new on AI Career Lab this week.\n\n**New:** write what you added here.\n\n[button: Open AI Career Lab | home]"}, "blank": {"s": "", "b": ""}},tplWas=$("ebTpl").value;
+  var TPL={"v3": {"s": "{first}, 9 free courses + 31 video lessons are live", "b": "[image: email-banner-v3.jpg | 9 free courses and 31 video lessons | home]\n\nBig week at AI Career Lab! Everything is still 100% free, and you still learn right in your browser, no installs.\n\n**What's new this week**\n\n🎓 **9 courses.** Python, Pandas & ML, SQL, Data Visualization, Python Charts, Power BI, ML Basics, ML Models and Generative AI.\n\n▶️ **31 video lessons.** Watch a short video at the top of a lesson, then run the code yourself.\n\n⏰ **Your own study plan.** Pick your days and time for each course, and we'll send one friendly reminder if you miss it.\n\n[video: q01-basics | New: SQL Section 1, Data and Database Basics]\n\nSQL is asked for in almost every data analyst job. Lesson 1 takes about 15 minutes, and you write real queries on a supermarket's sales data.\n\n[button: Start the SQL course | q01-basics]\n\n[video: ml-first | Build your first machine learning model]\n\nAlready doing Pandas & ML? Lessons 4 to 12 now have videos too, all the way to Random Forests.\n\n[button: Continue Pandas & ML | data]\n\n**Your 7-day challenge:** open any lesson, press \"Set a study time\", and finish 3 lessons before next Saturday. 💪\n\nReply to this email and tell us which course you want next. We read every reply."}, "short": {"s": "{first}, new this week at AI Career Lab 🎉", "b": "Here is what's new on AI Career Lab this week.\n\n**New:** write what you added here.\n\n[button: Open AI Career Lab | home]"}, "blank": {"s": "", "b": ""}},tplWas=$("ebTpl").value;
   $("ebTpl").onchange=function(){var t=TPL[this.value];
     if(blocks.length&&!window.confirm("Replace the email you are writing with this one?")){this.value=tplWas;return}
     tplWas=this.value;$("emSubj").value=t.s;blocks=parse(t.b);open=-1;draw()};

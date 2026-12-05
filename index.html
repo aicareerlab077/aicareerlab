@@ -606,63 +606,154 @@ body.v4-home main.board > div > div > dl:first-child{display:none}
     document.querySelectorAll("[data-vc]").forEach(function(x){x.setAttribute("aria-selected",x===t)});
     var box=document.getElementById("v4-vlist");if(box){box.innerHTML=vlist();var hd=document.getElementById("v4-vhead");if(hd)hd.scrollIntoView({behavior:"smooth",block:"start"})}});
   var PATHS=[
-    {k:"analyst",t:"Data Analyst",hot:"Most jobs for freshers",w:"4 to 5 months",d:"You turn raw business data into answers and dashboards. For example: which DMart store sold the most this month, and why.",
+    {k:"analyst",t:"Data Analyst",i:"📊",hot:"Most jobs for freshers",w:"4 to 5 months",d:"You turn raw business data into answers and dashboards. For example: which DMart store sold the most this month, and why.",
+     day:["Morning: pull this week's sales with SQL","Noon: clean the data in Excel or Pandas","Evening: update the Power BI dashboard and tell the manager what changed"],
      skills:["Excel","SQL","Power BI","Python + Pandas","Statistics basics","Data storytelling"],
      algo:["KPIs and metrics","A/B testing","Cohort analysis","Funnel analysis","Joins, GROUP BY, window functions"],
      tools:["Excel","MySQL / PostgreSQL","Power BI","Jupyter"],
      c:["new:Excel for Data Analysis","sql","intro","data","new:Statistics, Made Simple","viz","bi"],
-     proj:["Sales dashboard for a supermarket","IPL player stats report","Customer churn analysis in SQL"]},
-    {k:"python",t:"Python Developer",hot:"Every tech team needs one",w:"4 to 6 months",d:"You write the programs and APIs that apps and websites run on, and automate boring work.",
+     proj:["Sales dashboard for a supermarket","IPL player stats report","Customer churn analysis in SQL"],
+     ex:[{t:"Total sales per store (SQL)",q:"A DMart-style shop has a small sales table. Change the SQL so it shows the total amount for each store, biggest first. Expected output: <code>Hyderabad 700</code> then <code>Pune 350</code>.",
+          code:'import sqlite3\ndb = sqlite3.connect(":memory:")\ndb.execute("CREATE TABLE sales(store TEXT, amount INT)")\ndb.executemany("INSERT INTO sales VALUES (?,?)",\n    [("Pune",200),("Hyderabad",500),("Pune",150),("Hyderabad",200)])\n\n# TODO: add SUM(amount), GROUP BY store and ORDER BY\nquery = "SELECT store, amount FROM sales"\n\nfor store, total in db.execute(query):\n    print(store, total)',
+          out:"Hyderabad 700\nPune 350",hint:"SELECT store, SUM(amount) AS total FROM sales GROUP BY store ORDER BY total DESC"},
+         {t:"Average order value (Python)",q:"Print the average of these order amounts, rounded to 2 decimals. Expected output: <code>412.5</code>",
+          code:'orders = [250, 600, 300, 500]\n\n# TODO: work out the average\naverage = 0\nprint(round(average, 2))',out:"412.5",hint:"average = sum(orders) / len(orders)"}]},
+    {k:"python",t:"Python Developer",i:"🐍",hot:"Every tech team needs one",w:"4 to 6 months",d:"You write the programs and APIs that apps and websites run on, and automate boring work.",
+     day:["Morning: stand-up meeting, pick a task","Afternoon: write the code and its tests","Evening: open a pull request on GitHub for review"],
      skills:["Python","Git and GitHub","APIs and JSON","FastAPI","Testing","Databases (SQL)"],
      algo:["Lists, dicts, sets, stacks, queues","Sorting and searching","Recursion","Big-O (how fast is my code?)"],
      tools:["VS Code","Git","FastAPI","pytest","PostgreSQL"],
      c:["intro","new:Git and GitHub","sql","new:Data Structures and Algorithms","new:Python for Web (FastAPI)"],
-     proj:["Expense tracker app","To-do API with FastAPI","Automate an Excel report"]},
-    {k:"scientist",t:"Data Scientist",hot:"High demand, high pay",w:"6 to 8 months",d:"You find patterns in data and build models that predict things, like house prices or which customer will leave.",
+     proj:["Expense tracker app","To-do API with FastAPI","Automate an Excel report"],
+     ex:[{t:"Count the vowels",q:"Finish the function so it counts vowels in a word. Expected output: <code>4</code>",
+          code:'def count_vowels(word):\n    count = 0\n    # TODO: loop over the letters and add 1 for each vowel\n    return count\n\nprint(count_vowels("Hyderabadi"))',out:"4",hint:"for ch in word.lower():\n    if ch in \"aeiou\":\n        count += 1"},
+         {t:"Read JSON from an API",q:"An API sent this JSON. Print the name of the first user. Expected output: <code>Ravi</code>",
+          code:'import json\nreply = \'{"users": [{"name": "Ravi", "age": 24}, {"name": "Anu", "age": 22}]}\'\n\ndata = json.loads(reply)\n# TODO: print the first user\'s name\n',out:"Ravi",hint:'print(data["users"][0]["name"])'}]},
+    {k:"scientist",t:"Data Scientist",i:"🔬",hot:"High demand, high pay",w:"6 to 8 months",d:"You find patterns in data and build models that predict things, like house prices or which customer will leave.",
+     day:["Morning: explore new data in Jupyter","Afternoon: train and compare models","Evening: present what the model found to the team"],
      skills:["Python + Pandas","Statistics and probability","Machine learning","SQL","Data visualisation","Feature engineering"],
      algo:["Linear and logistic regression","Decision trees and random forest","XGBoost","K-means clustering","PCA","Cross-validation"],
      tools:["Jupyter","scikit-learn","Pandas","Seaborn / Plotly"],
      c:["intro","data","new:Statistics, Made Simple","sql","charts","ml","models","new:Feature Engineering"],
-     proj:["House price prediction","Customer segmentation with k-means","Loan default prediction"]},
-    {k:"engineer",t:"Data Engineer",hot:"Fast growing",w:"6 to 8 months",d:"You build the pipelines that move and clean data so analysts and scientists can use it.",
+     proj:["House price prediction","Customer segmentation with k-means","Loan default prediction"],
+     ex:[{t:"Predict rent with a simple line",q:"Rent grows by ₹500 for every 100 sq ft, starting from ₹4,000. Predict the rent for 900 sq ft. Expected output: <code>8500</code>",
+          code:'def predict_rent(sqft):\n    base = 4000\n    per_100 = 500\n    # TODO: return base + per_100 for every 100 sq ft\n    return 0\n\nprint(predict_rent(900))',out:"8500",hint:"return base + per_100 * sqft // 100"},
+         {t:"Find the middle value",q:"The median is the middle value after sorting. Print the median of these IPL scores. Expected output: <code>45</code>",
+          code:'scores = [72, 12, 45, 88, 30]\n\n# TODO: sort, then pick the middle one\nmedian = 0\nprint(median)',out:"45",hint:"s = sorted(scores)\nmedian = s[len(s) // 2]"}]},
+    {k:"engineer",t:"Data Engineer",i:"🛠️",hot:"Fast growing",w:"6 to 8 months",d:"You build the pipelines that move and clean data so analysts and scientists can use it.",
+     day:["Morning: check last night's pipeline ran","Afternoon: build a new pipeline step","Evening: fix slow SQL with indexes"],
      skills:["SQL (advanced)","Python","ETL pipelines","Data modelling","Cloud basics","Spark"],
      algo:["Star schema","Bronze, Silver, Gold layers","Batch vs streaming","Indexes and partitions"],
      tools:["PostgreSQL","Airflow","Spark","dbt","AWS / Azure / GCP"],
      c:["intro","sql","data","new:Git and GitHub","new:Data Engineering Basics (Airflow, Spark)"],
-     proj:["Mini data warehouse (SQL Project 3)","Daily ETL pipeline","Sales data lake on the cloud"]},
-    {k:"mle",t:"Machine Learning Engineer",hot:"Top paying",w:"8 to 10 months",d:"You train machine learning models and put them into real apps that millions of people use.",
+     proj:["Mini data warehouse (SQL Project 3)","Daily ETL pipeline","Sales data lake on the cloud"],
+     ex:[{t:"Clean messy city names",q:"Raw data has spaces, mixed case and repeats. Clean it: trim, Title Case, remove repeats, sort. Expected output: <code>['Chennai', 'Hyderabad', 'Pune']</code>",
+          code:'raw = ["  hyderabad", "PUNE ", "Hyderabad", "chennai", "pune"]\n\n# TODO: clean each name, then keep each city once\nclean = raw\nprint(sorted(clean))',out:"['Chennai', 'Hyderabad', 'Pune']",hint:"clean = set(c.strip().title() for c in raw)"},
+         {t:"Bronze to Silver",q:"Keep only rows where amount is a number (Silver layer). Expected output: <code>[120, 80]</code>",
+          code:'bronze = ["120", "abc", "80", ""]\n\nsilver = []\nfor value in bronze:\n    # TODO: add int(value) only if value is all digits\n    pass\nprint(silver)',out:"[120, 80]",hint:"if value.isdigit():\n    silver.append(int(value))"}]},
+    {k:"mle",t:"Machine Learning Engineer",i:"🤖",hot:"Top paying",w:"8 to 10 months",d:"You train machine learning models and put them into real apps that millions of people use.",
+     day:["Morning: check the model's accuracy dashboard","Afternoon: train a better model","Evening: ship it as an API with Docker"],
      skills:["Python","Machine learning","Deep learning","Statistics","Model deployment (MLOps)","Git"],
      algo:["All classic ML models","Neural networks","CNNs for images","Transformers","Gradient descent","Model evaluation"],
      tools:["scikit-learn","PyTorch","Docker","MLflow","FastAPI"],
      c:["intro","data","new:Statistics, Made Simple","ml","models","new:Deep Learning","new:MLOps and Deployment"],
-     proj:["Spam detector served as an API","Image classifier with a CNN","Movie recommender"]},
-    {k:"ai",t:"AI Engineer",hot:"Trending in 2026",w:"4 to 6 months",d:"You build apps with ChatGPT-style AI: chatbots, AI helpers and AI agents that use your company's data.",
+     proj:["Spam detector served as an API","Image classifier with a CNN","Movie recommender"],
+     ex:[{t:"How accurate is my model?",q:"Compare predictions with the real answers. Print accuracy as a percent. Expected output: <code>80.0</code>",
+          code:'actual    = ["spam", "ham", "spam", "ham", "ham"]\npredicted = ["spam", "ham", "ham",  "ham", "ham"]\n\ncorrect = 0\n# TODO: count how many match\naccuracy = correct / len(actual) * 100\nprint(accuracy)',out:"80.0",hint:"for a, p in zip(actual, predicted):\n    if a == p:\n        correct += 1"},
+         {t:"One step of gradient descent",q:"The model guessed w = 2. The slope (gradient) is 4 and the learning rate is 0.1. New w = w - rate × gradient. Expected output: <code>1.6</code>",
+          code:'w = 2\ngradient = 4\nrate = 0.1\n\n# TODO: update w\nprint(round(w, 2))',out:"1.6",hint:"w = w - rate * gradient"}]},
+    {k:"ai",t:"AI Engineer",i:"✨",hot:"Trending in 2026",w:"4 to 6 months",d:"You build apps with ChatGPT-style AI: chatbots, AI helpers and AI agents that use your company's data.",
+     day:["Morning: test the chatbot's answers","Afternoon: connect it to company documents (RAG)","Evening: add a new tool the AI agent can use"],
      skills:["Python","LLM APIs","Prompt engineering","RAG (chat with your documents)","AI agents","Evaluating AI"],
      algo:["Embeddings","Vector search","Retrieval-augmented generation (RAG)","Tool calling and agents","Fine-tuning basics"],
      tools:["OpenAI / Claude / Gemini APIs","LangChain","Vector databases","FastAPI"],
      c:["intro","data","genai","new:Prompt Engineering and AI Tools","new:AI Agents and RAG"],
-     proj:["AI help desk (GenAI project)","Chat with your PDF","AI agent that books meetings"]}];
-  var tcur=null;
+     proj:["AI help desk (GenAI project)","Chat with your PDF","AI agent that books meetings"],
+     ex:[{t:"Build a prompt template",q:"Fill the prompt with the customer's name and question using an f-string. Expected output: <code>Reply politely to Anu: Where is my order?</code>",
+          code:'name = "Anu"\nquestion = "Where is my order?"\n\n# TODO: use an f-string\nprompt = "Reply politely to ..."\nprint(prompt)',out:"Reply politely to Anu: Where is my order?",hint:'prompt = f"Reply politely to {name}: {question}"'},
+         {t:"Tiny RAG: find the right document",q:"Pick the document that shares the most words with the question. Expected output: <code>refund</code>",
+          code:'docs = {\n  "delivery": "orders arrive in 3 days",\n  "refund": "money back refund within 7 days",\n}\nquestion = "how do I get my money back"\n\nbest, best_score = None, -1\nfor name, text in docs.items():\n    # TODO: count shared words between question and text\n    score = 0\n    if score > best_score:\n        best, best_score = name, score\nprint(best)',out:"refund",hint:"score = len(set(question.split()) & set(text.split()))"}]}];
+  var QUIZ=[
+    {q:"What sounds most fun to you?",a:[["Finding answers in numbers and charts","analyst"],["Building apps and tools","python"],["Teaching computers to predict","scientist"],["Chatting with AI and making it smarter","ai"]]},
+    {q:"Pick a project for your resume",a:[["Sales dashboard","analyst"],["Data pipeline that runs every night","engineer"],["Image classifier","mle"],["Chat-with-your-PDF app","ai"]]},
+    {q:"How much maths do you enjoy?",a:[["A little: totals and averages","analyst"],["Some: logic and puzzles","python"],["A lot: statistics and probability","scientist"],["A lot, plus deep learning","mle"]]}];
+  var tcur=null,quizStep=-1,quizScore={};
+  function known(){return ls("acl-skills",{})}
   function pageRoadmaps(){
-    var want=decodeURIComponent((location.search.match(/track=([\w-]+)/)||[])[1]||"");
-    if(!tcur)tcur=PATHS.some(function(p){return p.k===want})?want:PATHS[0].k;
-    var h='<div class="v4-wrap"><span class="v4-pill">Free, step by step</span><h1 style="margin-top:.8rem">Career tracks</h1><p class="v4-mut" style="margin-top:.6rem;max-width:44rem;font-size:1.05rem">Pick the job you want. See the skills, tools and algorithms that job asks for, then follow the courses in order, about 1 hour a day.</p><div class="v5-jobs" role="tablist">';
-    PATHS.forEach(function(p){h+='<button type="button" role="tab" class="v5-job" data-tk="'+p.k+'" aria-selected="'+(p.k===tcur)+'">'+esc(p.t)+'<small>'+esc(p.hot)+'</small></button>'});
-    return h+'</div><div id="v5-track">'+trackHtml()+'</div></div>'}
-  function chips(a){return '<div class="v5-chips">'+a.map(function(x){return '<span>'+esc(x)+'</span>'}).join("")+'</div>'}
+    var want=decodeURIComponent((location.search.match(/[?&]track=([\w-]+)/)||[])[1]||"");
+    if(PATHS.some(function(p){return p.k===want})){tcur=want;setls("acl-track",want)}
+    tcur=ls("acl-track","")||tcur||null;
+    var h='<div class="v4-wrap"><span class="v4-pill">Free, step by step</span><h1 style="margin-top:.8rem">Career tracks</h1>';
+    if(!tcur){
+      return h+'<p class="v4-mut" style="margin-top:.6rem;max-width:44rem;font-size:1.05rem"><b style="color:inherit">Step 1:</b> Which career do you want? Pick one, and we will show you exactly what to learn, in order.</p><div class="v5-jobs big" role="list">'+
+        PATHS.map(function(p,n){return '<button type="button" class="v5-job" style="animation-delay:'+(n*70)+'ms" data-tk="'+p.k+'"><span class="ic">'+p.i+'</span>'+esc(p.t)+'<small>'+esc(p.hot)+'</small><span class="v4-mut v5-jd">'+esc(p.d)+'</span></button>'}).join("")+
+        '</div><div class="v5-quiz v4-card" id="v5-quiz">'+quizHtml()+'</div></div>'}
+    h+='<p class="v4-mut" style="margin-top:.6rem;max-width:44rem;font-size:1.05rem">See what the job is really like, tick the skills you already have, try real coding tasks from that job, then follow the courses in order.</p><div class="v5-jobs" role="tablist">';
+    PATHS.forEach(function(p,n){h+='<button type="button" role="tab" class="v5-job" style="animation-delay:'+(n*60)+'ms" data-tk="'+p.k+'" aria-selected="'+(p.k===tcur)+'"><span class="ic">'+p.i+'</span>'+esc(p.t)+'<small>'+(p.k===tcur?"Your goal":esc(p.hot))+'</small></button>'});
+    return h+'</div><div id="v5-track">'+trackHtml()+'</div><div class="v5-quiz v4-card" id="v5-quiz" style="margin-top:1.4rem">'+quizHtml()+'</div></div>'}
+  function quizHtml(){
+    if(quizStep<0)return '<div class="v5-qrow"><div><h3>🎯 Not sure which career fits you?</h3><p class="v4-mut" style="margin-top:.2rem">Answer 3 quick questions.</p></div><button type="button" class="v4-btn sm go" data-q="start">Find my job</button></div>';
+    if(quizStep>=QUIZ.length){var best=PATHS[0].k,m=-1;Object.keys(quizScore).forEach(function(k){if(quizScore[k]>m){m=quizScore[k];best=k}});var p=PATHS.filter(function(x){return x.k===best})[0];
+      return '<div class="v5-qrow v5-pop"><div><h3>'+p.i+' You could be a great '+esc(p.t)+'!</h3><p class="v4-mut" style="margin-top:.2rem">'+esc(p.d)+'</p></div><div style="display:flex;gap:.5rem;flex-wrap:wrap"><button type="button" class="v4-btn sm go" data-q="show" data-k="'+best+'">Show my track</button><button type="button" class="v4-btn sm" data-q="start">Try again</button></div></div>'}
+    var Q=QUIZ[quizStep];
+    return '<div class="v5-pop"><p class="v4-mut" style="font-size:.85rem">Question '+(quizStep+1)+' of '+QUIZ.length+'</p><div class="v5-bar"><i style="width:'+(quizStep/QUIZ.length*100)+'%"></i></div><h3 style="margin-top:.6rem">'+esc(Q.q)+'</h3><div class="v5-ans">'+Q.a.map(function(a){return '<button type="button" data-q="ans" data-k="'+a[1]+'">'+esc(a[0])+'</button>'}).join("")+'</div></div>'}
+  function chips(a,sk){var K=known();return '<div class="v5-chips">'+a.map(function(x,n){var on=sk&&K[x];return sk?'<button type="button" class="v5-sk'+(on?" on":"")+'" style="animation-delay:'+(n*40)+'ms" data-sk="'+esc(x)+'" aria-pressed="'+!!on+'">'+(on?"✓ ":"")+esc(x)+'</button>':'<span style="animation-delay:'+(n*40)+'ms">'+esc(x)+'</span>'}).join("")+'</div>'}
+  function ring(p){var K=known(),n=p.skills.filter(function(s){return K[s]}).length,pc=Math.round(n/p.skills.length*100);
+    return '<div class="v5-ring" style="--p:'+pc+'"><b>'+pc+'%</b><small>job ready</small></div>'}
   function trackHtml(){
     var p=PATHS.filter(function(x){return x.k===tcur})[0]||PATHS[0];
-    var h='<section class="v4-path v4-card"><div style="display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:baseline;justify-content:space-between"><h2>Become '+(/^[AEIOU]/.test(p.t)?"an ":"a ")+esc(p.t)+'</h2><span class="v4-pill">'+esc(p.w)+'</span></div><p class="v4-mut">'+esc(p.d)+'</p>'+
-      '<div class="v5-grid"><div><h3>Skills you need</h3>'+chips(p.skills)+'</div><div><h3>Algorithms and key topics</h3>'+chips(p.algo)+'</div><div><h3>Tools</h3>'+chips(p.tools)+'</div><div><h3>Projects for your resume</h3>'+chips(p.proj)+'</div></div>'+
-      '<h3 style="margin-top:1.6rem">Your course path</h3><ol class="v4-steps">';
-    p.c.forEach(function(id){
-      if(id.indexOf("new:")===0){h+='<li class="soon"><div><h3>'+esc(id.slice(4))+'</h3><p class="v4-mut" style="font-size:.9rem;margin-top:.2rem">New course, coming soon on AI Career Lab.</p></div><span class="v4-pill">Coming soon</span></li>';return}
-      var c=BY[id];if(!c)return;var g=prog(c),full=g.done===g.total;
-      h+='<li class="'+(full?"done":"")+'"><div><h3>'+esc(c.name)+'</h3><p class="v4-mut" style="font-size:.9rem;margin-top:.2rem">'+esc(c.blurb)+'</p><p style="font-size:.85rem;margin-top:.35rem">'+g.done+' of '+g.total+' lessons done</p></div><a class="v4-btn sm '+(g.done&&!full?"go":"")+'" href="#'+(g.done&&g.next?g.next[0]:id)+'">'+(full?"Review":g.done?"Continue":"Open course")+'</a></li>'});
+    var h='<section class="v4-path v4-card v5-in"><div class="v5-head"><div><div style="display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center"><h2>'+p.i+' Become '+(/^[AEIOU]/.test(p.t)?"an ":"a ")+esc(p.t)+'</h2><span class="v4-pill">'+esc(p.w)+'</span></div><p class="v4-mut" style="margin-top:.4rem">'+esc(p.d)+'</p></div><div id="v5-ring">'+ring(p)+'</div></div>'+
+      '<h3 style="margin-top:1.4rem">A day in this job</h3><ol class="v5-day">'+p.day.map(function(d,n){return '<li style="animation-delay:'+(n*120)+'ms">'+esc(d)+'</li>'}).join("")+'</ol>'+
+      '<div class="v5-grid"><div><h3>Skills you need <span class="v4-mut" style="font-weight:400;font-size:.85rem">(tap the ones you know)</span></h3>'+chips(p.skills,1)+'</div><div><h3>Algorithms and key topics</h3>'+chips(p.algo)+'</div><div><h3>Tools</h3>'+chips(p.tools)+'</div><div><h3>Projects for your resume</h3>'+chips(p.proj)+'</div></div>'+
+      '<h3 style="margin-top:1.8rem">💻 Try the job: coding tasks</h3><p class="v4-mut" style="font-size:.92rem;margin-top:.2rem">Real Python runs right here. Edit the code, press Run, and see if you got it.</p><div class="v5-exs">';
+    p.ex.forEach(function(e,n){var id=p.k+"-"+n,done=ls("acl-ex",{})[id];
+      h+='<div class="v5-ex'+(done?" ok":"")+'" data-ex="'+id+'"><div class="v5-exh"><h4>'+(done?"✅ ":"")+esc(e.t)+'</h4></div><p>'+e.q+'</p><textarea spellcheck="false" autocapitalize="off" autocomplete="off" rows="'+Math.min(14,e.code.split("\n").length+1)+'">'+esc(e.code)+'</textarea><div class="v5-exb"><button type="button" class="v4-btn sm go" data-run="'+id+'">▶ Run</button><button type="button" class="v4-btn sm" data-hint="'+id+'">💡 Hint</button><button type="button" class="v4-btn sm" data-reset="'+id+'">Reset</button></div><pre class="v5-out" hidden></pre><pre class="v5-hint" hidden>'+esc(e.hint)+'</pre></div>'});
+    h+='</div><h3 style="margin-top:1.8rem">Your course path</h3><ol class="v4-steps v5-path">';
+    var total=0,done=0;
+    p.c.forEach(function(id,n){var st='style="animation-delay:'+(n*80)+'ms"';
+      if(id.indexOf("new:")===0){total++;h+='<li class="soon" '+st+'><div><h3>'+esc(id.slice(4))+'</h3><p class="v4-mut" style="font-size:.9rem;margin-top:.2rem">New course, coming soon on AI Career Lab.</p></div><span class="v4-pill">Coming soon</span></li>';return}
+      var c=BY[id];if(!c)return;var g=prog(c),full=g.done===g.total;total++;if(full)done++;
+      h+='<li class="'+(full?"done":"")+'" '+st+'><div><h3>'+esc(c.name)+'</h3><p class="v4-mut" style="font-size:.9rem;margin-top:.2rem">'+esc(c.blurb)+'</p><div class="v5-mini"><i style="width:'+Math.round(g.done/g.total*100)+'%"></i></div><p style="font-size:.85rem;margin-top:.35rem">'+g.done+' of '+g.total+' lessons done</p></div><a class="v4-btn sm '+(g.done&&!full?"go":"")+'" href="#'+(g.done&&g.next?g.next[0]:id)+'">'+(full?"Review":g.done?"Continue":"Open course")+'</a></li>'});
     return h+'</ol></section>'}
-  document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".v5-job");if(!b)return;tcur=b.getAttribute("data-tk");
-    document.querySelectorAll(".v5-job").forEach(function(x){x.setAttribute("aria-selected",String(x===b))});
-    var box=document.getElementById("v5-track");if(box)box.innerHTML=trackHtml()});
+  function rerender(){var box=document.getElementById("v4-page");if(box&&box.getAttribute("data-k")==="roadmaps"){box.innerHTML=pageRoadmaps();window.scrollTo({top:0,behavior:"smooth"})}}
+  window.ACLV5_GOAL=function(){var k=ls("acl-track","");return PATHS.filter(function(p){return p.k===k})[0]||null};window.ACLV5_PATHS=PATHS;
+  function swapTrack(){var box=document.getElementById("v5-track");if(!box)return;box.innerHTML=trackHtml();}
+  var PY=null;
+  function py(){if(PY)return PY;
+    PY=new Promise(function(res,rej){if(window.loadPyodide)return res();var s=document.createElement("script");s.src="https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js";s.onload=res;s.onerror=function(){rej(new Error("load"))};document.head.appendChild(s)})
+      .then(function(){return window.__aclPy||(window.__aclPy=window.loadPyodide({indexURL:"https://cdn.jsdelivr.net/pyodide/v0.27.7/full/"}))})
+      .catch(function(e){PY=null;throw e});return PY}
+  function findEx(id){var k=id.split("-")[0],n=+id.split("-")[1],p=PATHS.filter(function(x){return x.k===k})[0];return p&&p.ex[n]}
+  function run(id,box){
+    var e=findEx(id),out=box.querySelector(".v5-out"),code=box.querySelector("textarea").value;
+    out.hidden=false;out.className="v5-out";out.textContent="Starting Python… (the first run takes a few seconds)";
+    py().then(function(pyo){var buf=[];pyo.setStdout({batched:function(s){buf.push(s)}});pyo.setStderr({batched:function(s){buf.push(s)}});
+      return pyo.runPythonAsync(code).then(function(){return buf.join("\n")},function(err){var m=String(err&&err.message||err).trim().split("\n");return "Error: "+m[m.length-1]})})
+    .then(function(text){
+      var good=text.trim()===e.out.trim();
+      out.textContent=(text.trim()||"(nothing was printed)")+(good?"\n\n✅ Correct! Nice work.":/^Error:/.test(text)?"\n\nFix the error and try again. Tap Hint if you are stuck.":"\n\n❌ Not quite. Expected: "+e.out);
+      out.classList.add(good?"good":"bad");
+      if(good){var d=ls("acl-ex",{});d[id]=1;setls("acl-ex",d);box.classList.add("ok","v5-cheer");var h4=box.querySelector("h4");if(h4&&h4.textContent.indexOf("✅")<0)h4.textContent="✅ "+h4.textContent;setTimeout(function(){box.classList.remove("v5-cheer")},900)}
+    }).catch(function(){out.textContent="Could not start Python. Check your internet and try again.";out.classList.add("bad")})}
+  document.addEventListener("click",function(e){var t=e.target;if(!t.closest)return;
+    var b=t.closest(".v5-job");if(b){var first=!document.getElementById("v5-track");tcur=b.getAttribute("data-tk");setls("acl-track",tcur);if(first){rerender();return}
+      document.querySelectorAll(".v5-job small").forEach(function(sm){var j=sm.parentNode,pp=PATHS.filter(function(y){return y.k===j.getAttribute("data-tk")})[0];sm.textContent=j===b?"Your goal":pp.hot});
+      document.querySelectorAll(".v5-job").forEach(function(x){x.setAttribute("aria-selected",String(x===b))});swapTrack();return}
+    var q=t.closest("[data-q]");if(q){var a=q.getAttribute("data-q");
+      if(a==="start"){quizStep=0;quizScore={}}else if(a==="ans"){var k=q.getAttribute("data-k");quizScore[k]=(quizScore[k]||0)+1;quizStep++}
+      else if(a==="show"){tcur=q.getAttribute("data-k");setls("acl-track",tcur);if(!document.getElementById("v5-track")){quizStep=-1;rerender();return}document.querySelectorAll(".v5-job").forEach(function(x){x.setAttribute("aria-selected",String(x.getAttribute("data-tk")===tcur))});swapTrack();
+        var tb=document.getElementById("v5-track");if(tb)tb.scrollIntoView({behavior:"smooth",block:"start"})}
+      var qb=document.getElementById("v5-quiz");if(qb)qb.innerHTML=quizHtml();return}
+    var s=t.closest(".v5-sk");if(s){var K=known(),x=s.getAttribute("data-sk");if(K[x])delete K[x];else K[x]=1;setls("acl-skills",K);
+      var on=!!K[x];s.classList.toggle("on",on);s.setAttribute("aria-pressed",String(on));s.textContent=(on?"✓ ":"")+x;
+      var p=PATHS.filter(function(y){return y.k===tcur})[0],r=document.getElementById("v5-ring");if(p&&r)r.innerHTML=ring(p);return}
+    var r1=t.closest("[data-run]");if(r1){run(r1.getAttribute("data-run"),r1.closest(".v5-ex"));return}
+    var h1=t.closest("[data-hint]");if(h1){var hb=h1.closest(".v5-ex").querySelector(".v5-hint");hb.hidden=!hb.hidden;return}
+    var z=t.closest("[data-reset]");if(z){var ex=findEx(z.getAttribute("data-reset")),bx=z.closest(".v5-ex");bx.querySelector("textarea").value=ex.code;bx.querySelector(".v5-out").hidden=true;return}
+  });
+  document.addEventListener("keydown",function(e){var ta=e.target;if(!ta||ta.tagName!=="TEXTAREA"||!ta.closest(".v5-ex"))return;
+    if(e.key==="Tab"){e.preventDefault();var s=ta.selectionStart;ta.setRangeText("    ",s,ta.selectionEnd,"end")}
+    else if(e.key==="Enter"&&(e.ctrlKey||e.metaKey)){e.preventDefault();var b=ta.closest(".v5-ex").querySelector("[data-run]");if(b)b.click()}});
 function pageLinks(){
     var h='<div class="v4-links v4"><div class="logo" role="img" aria-label="AI Career Lab logo"></div><h2>AI Career Lab</h2><p class="v4-mut">Free courses in Python, SQL, data and AI. Learn right in your browser.</p>'+
       '<a class="l go" href="#home">Start learning free<small>9 courses · '+videoCount()+' video lessons</small></a>'+
@@ -808,7 +899,64 @@ function pageLinks(){
 .v5-chips{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.5rem}
 .v5-chips span{padding:.25rem .6rem;border:1px solid hsl(var(--border));border-radius:99px;font-size:.85rem;background:hsl(var(--code-bg,var(--card)))}
 .v4-steps li.soon{border-style:dashed;opacity:.85}
-.v5-new{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;box-sizing:border-box;width:calc(100% - 32px);max-width:78rem;margin:16px auto 0;padding:.8rem 1rem;border:1px solid hsl(var(--marker)/.35);border-radius:.8rem;background:hsl(var(--marker)/.08);font-size:.95rem;line-height:1.45}
+@keyframes v5up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes v5pop{0%{opacity:0;transform:scale(.85)}70%{transform:scale(1.04)}100%{opacity:1;transform:none}}
+@keyframes v5fade{from{opacity:0}to{opacity:1}}
+@keyframes v5cheer{0%{box-shadow:0 0 0 0 hsl(var(--ok,142 70% 45%)/.6)}100%{box-shadow:0 0 0 18px hsl(var(--ok,142 70% 45%)/0)}}
+@keyframes v5ring{from{--pp:0}}
+.v5-job{animation:v5up .45s both;transition:transform .2s,border-color .2s,box-shadow .2s}
+.v5-job:hover{transform:translateY(-3px)}
+.v5-job .ic{font-size:1.5rem;line-height:1;margin-bottom:.35rem}
+.v5-jobs.big{grid-template-columns:repeat(auto-fill,minmax(min(100%,15rem),1fr));gap:.9rem}
+.v5-jobs.big .v5-job{padding:1.1rem 1.1rem 1.2rem;font-size:1.1rem}
+.v5-jd{display:block;margin-top:.45rem;font-weight:400;font-size:.88rem;line-height:1.45}
+.v5-in{animation:v5up .45s both}
+.v5-pop{animation:v5pop .4s both}
+.v5-quiz{margin:1.2rem 0 0;padding:1.1rem 1.2rem}
+.v5-qrow{display:flex;flex-wrap:wrap;gap:.8rem 1.2rem;align-items:center;justify-content:space-between}
+.v5-bar,.v5-mini{height:6px;border-radius:99px;background:hsl(var(--rule));overflow:hidden;margin-top:.4rem}
+.v5-bar i,.v5-mini i{display:block;height:100%;background:hsl(var(--marker));border-radius:99px;transition:width .6s ease}
+.v5-mini{max-width:16rem;height:5px}
+.v5-ans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.5rem;margin-top:.8rem}
+.v5-ans button{all:unset;box-sizing:border-box;cursor:pointer;padding:.75rem .9rem;border:1px solid hsl(var(--border));border-radius:.6rem;background:hsl(var(--card));transition:border-color .2s,transform .15s}
+.v5-ans button:hover{border-color:hsl(var(--marker));transform:translateY(-2px)}
+.v5-head{display:flex;gap:1rem 1.6rem;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.v5-head>div:first-child{flex:1 1 20rem;min-width:0}
+@property --pp{syntax:"<number>";inherits:false;initial-value:0}
+.v5-ring{--pp:var(--p);width:96px;height:96px;border-radius:50%;display:grid;place-content:center;text-align:center;flex:none;
+  background:radial-gradient(closest-side,hsl(var(--card)) 78%,transparent 80%),conic-gradient(hsl(var(--marker)) calc(var(--pp)*1%),hsl(var(--rule)) 0);animation:v5ring 1s ease both;transition:--pp .6s}
+.v5-ring b{font-size:1.35rem;line-height:1}.v5-ring small{font-size:.7rem;color:hsl(var(--muted-foreground))}
+.v5-day{list-style:none;padding:0;margin:.6rem 0 0;display:grid;gap:.4rem;counter-reset:d}
+.v5-day li{position:relative;padding:.5rem .8rem .5rem 2.3rem;border-left:2px solid hsl(var(--marker)/.5);animation:v5up .45s both}
+.v5-day li:before{counter-increment:d;content:counter(d);position:absolute;left:.55rem;top:.5rem;width:1.3rem;height:1.3rem;border-radius:50%;display:grid;place-items:center;font-size:.72rem;font-weight:700;background:hsl(var(--marker));color:#14201a}
+.v5-chips span,.v5-sk{animation:v5pop .35s both}
+.v5-sk{all:unset;box-sizing:border-box;cursor:pointer;padding:.3rem .7rem;border:1px dashed hsl(var(--border));border-radius:99px;font-size:.85rem;transition:background .2s,border-color .2s,color .2s}
+.v5-sk:hover{border-color:hsl(var(--marker))}
+.v5-sk.on{border-style:solid;border-color:hsl(var(--marker));background:hsl(var(--marker)/.15);color:hsl(var(--marker));font-weight:600}
+.v5-exs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:1rem;margin-top:.8rem}
+.v5-ex{border:1px solid hsl(var(--border));border-radius:.8rem;padding:1rem;background:hsl(var(--card));min-width:0;animation:v5up .45s both;transition:border-color .3s}
+.v5-ex.ok{border-color:hsl(var(--ok,142 70% 45%)/.7)}
+.v5-ex.v5-cheer{animation:v5cheer .8s ease-out}
+.v5-ex h4{font-size:1rem;font-weight:700}
+.v5-ex p{font-size:.9rem;margin-top:.35rem;line-height:1.5}
+.v5-ex code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.85em;padding:.05rem .3rem;border-radius:.3rem;background:hsl(var(--code-bg,var(--rule)))}
+.v5-ex textarea{display:block;box-sizing:border-box;width:100%;margin-top:.7rem;padding:.7rem;border:1px solid hsl(var(--border));border-radius:.5rem;background:hsl(var(--code-bg,var(--background)));color:inherit;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;resize:vertical;tab-size:4;white-space:pre;overflow:auto}
+.v5-ex textarea:focus{outline:2px solid hsl(var(--marker)/.6);outline-offset:1px}
+.v5-exb{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.6rem}
+.v5-out,.v5-hint{margin:.6rem 0 0;padding:.65rem .75rem;border-radius:.5rem;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;word-break:break-word;background:hsl(var(--rule)/.6);animation:v5fade .3s both}
+.v5-out.good{background:hsl(var(--ok,142 70% 45%)/.15)}
+.v5-out.bad{background:hsl(0 80% 60%/.13)}
+.v5-hint{border-left:3px solid hsl(var(--marker))}
+.v5-path li{animation:v5up .45s both}
+.v5-goal{margin:14px auto 0;width:calc(100% - 32px);max-width:1104px;box-sizing:border-box;padding:1rem 1.1rem;border:1px solid hsl(var(--border));border-radius:.9rem;background:hsl(var(--card));animation:v5up .45s both}
+.v5-goal h3{font-size:1.05rem}
+.v5-goal .gl{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.6rem}
+.v5-goal .gl a{padding:.4rem .8rem;border:1px solid hsl(var(--border));border-radius:99px;font-size:.9rem;text-decoration:none;transition:border-color .2s,transform .15s}
+.v5-goal .gl a:hover{border-color:hsl(var(--marker));transform:translateY(-2px)}
+.v5-goal .row{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center;justify-content:space-between}
+@media (prefers-reduced-motion:reduce){.v5-job,.v5-in,.v5-pop,.v5-chips span,.v5-sk,.v5-day li,.v5-ex,.v5-path li,.v5-goal,.v5-ring{animation:none!important}}
+.v5-new{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;box-sizing:border-box;width:calc(100% - 32px);max-width:1104px;margin:16px auto 0;padding:.8rem 1rem;border:1px solid hsl(var(--marker)/.35);border-radius:.8rem;background:hsl(var(--marker)/.08);font-size:.95rem;line-height:1.45}
+@media (min-width:640px){.v5-new,.v5-goal{width:calc(100% - 48px)}}
 .v5-new b{color:hsl(var(--marker))}
 .v5-new .tx{flex:1 1 16rem;min-width:0}
 .v5-new a.go{white-space:nowrap;font-weight:700;color:hsl(var(--marker));text-decoration:underline;text-underline-offset:3px}
@@ -869,7 +1017,30 @@ function pageLinks(){
     s.onload=function(){setTimeout(count,800)};document.head.appendChild(s);
   }
 
-  var q=0;function soon(){if(q)return;q=requestAnimationFrame(function(){q=0;try{news()}catch(e){}})}
+
+  /* ---------- home: ask the career goal first ---------- */
+  function goal(){
+    var hero=document.getElementById("v4-hero"),old=document.querySelector(".v5-goal");
+    if(!hero||!window.ACLV5_PATHS){if(old)old.remove();return}
+    var P=window.ACLV5_PATHS,k=ls("acl-track",""),g=P.filter(function(p){return p.k===k})[0],sig=k||"none";
+    if(old&&old.getAttribute("data-sig")===sig&&old.parentNode===hero)return;
+    if(old)old.remove();
+    var d=document.createElement("div");d.className="v5-goal";d.setAttribute("data-sig",sig);
+    if(!g){
+      d.innerHTML='<h3>🎯 What career do you want?</h3><p class="v4-mut" style="font-size:.92rem;margin-top:.15rem">Pick one and we will show you exactly which courses to take, in order.</p><div class="gl">'+
+        P.map(function(p){return '<a href="#roadmaps" data-goal="'+p.k+'">'+p.i+' '+p.t+'</a>'}).join("")+'<a href="#roadmaps" data-goal="">🤔 Not sure? Take the quiz</a></div>';
+    }else{
+      var done=ls("acl-python-done",{}),next=null;
+      g.c.some(function(id){if(id.indexOf("new:")===0)return false;var c=COURSES.filter(function(x){return x.id===id})[0];if(!c)return false;
+        var left=c.l.filter(function(l){return !done[l[0]]});if(left.length){next={c:c,l:left[0],started:left.length<c.l.length};return true}return false});
+      d.innerHTML='<div class="row"><div><h3>'+g.i+' Your goal: '+g.t+'</h3><p class="v4-mut" style="font-size:.92rem;margin-top:.15rem">'+
+        (next?'Next step: <b style="color:inherit">'+next.c.name+'</b>'+(next.started?' · '+next.l[1]:''):'You finished every course on this path. Great work!')+
+        '</p></div><div style="display:flex;gap:.5rem;flex-wrap:wrap">'+(next?'<a class="v4-btn sm go" href="#'+(next.started?next.l[0]:next.c.id)+'">'+(next.started?"Continue":"Start")+' →</a>':'')+'<a class="v4-btn sm" href="#roadmaps">See my track</a></div></div>';
+    }
+    hero.insertBefore(d,hero.querySelector(".v5-new")?hero.querySelector(".v5-new").nextSibling:hero.firstChild);
+  }
+  document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("[data-goal]");if(!a)return;var k=a.getAttribute("data-goal");if(k)setls("acl-track",k)},true);
+  var q=0;function soon(){if(q)return;q=requestAnimationFrame(function(){q=0;try{news()}catch(e){}try{goal()}catch(e){}})}
   ["hashchange","popstate","acl-route"].forEach(function(ev){window.addEventListener(ev,function(){soon();setTimeout(count,600)})});
   new MutationObserver(soon).observe(document.body,{childList:true,subtree:true});
   soon();

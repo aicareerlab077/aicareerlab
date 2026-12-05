@@ -4,35 +4,39 @@
 <meta name="description" content="You learn Pandas for working with tables of data, then build your first machine learning models. 12 short lessons in simple English, 12 video lessons, code you run in your browser. Free, by AI Career Lab.">
 <link rel="canonical" href="https://aicareerlab077.github.io/aicareerlab/pandas-machine-learning/">
 <meta property="og:type" content="website"><meta property="og:title" content="Free Pandas and Machine Learning Course | AI Career Lab"><meta property="og:description" content="You learn Pandas for working with tables of data, then build your first machine learning models. 12 short lessons in simple English, 12 video lessons, code you run in your browser. Free, by AI Career Lab."><meta property="og:url" content="https://aicareerlab077.github.io/aicareerlab/pandas-machine-learning/"><meta property="og:image" content="https://aicareerlab077.github.io/aicareerlab/og.png"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20512%20512%22%3E%3Cpolygon%20points=%22256.0,73.0%20414.5,164.5%20414.5,347.5%20256.0,439.0%2097.5,347.5%2097.5,164.5%22%20fill=%22none%22%20stroke=%22%23F7D664%22%20stroke-width=%2235%22%20stroke-linejoin=%22round%22/%3E%3Cpath%20d=%22M169%20358%20L238%20196%20Q255.5%20154%20273%20196%20L342%20358%20H297%20L255.5%20260%20L214%20358%20Z%22%20fill=%22%23F7D664%22/%3E%3C/svg%3E"><meta name="theme-color" content="#0f1a14">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20512%20512%22%3E%3Cpolygon%20points=%22256.0,73.0%20414.5,164.5%20414.5,347.5%20256.0,439.0%2097.5,347.5%2097.5,164.5%22%20fill=%22none%22%20stroke=%22%23F7D664%22%20stroke-width=%2235%22%20stroke-linejoin=%22round%22/%3E%3Cpath%20d=%22M169%20358%20L238%20196%20Q255.5%20154%20273%20196%20L342%20358%20H297%20L255.5%20260%20L214%20358%20Z%22%20fill=%22%23F7D664%22/%3E%3C/svg%3E"><meta name="theme-color" content="#ffffff"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@700;800&amp;display=swap">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Course", "name": "Pandas and Machine Learning", "description": "You learn Pandas for working with tables of data, then build your first machine learning models.", "url": "https://aicareerlab077.github.io/aicareerlab/pandas-machine-learning/", "inLanguage": "en", "isAccessibleForFree": true, "provider": {"@type": "EducationalOrganization", "name": "AI Career Lab", "url": "https://aicareerlab077.github.io/aicareerlab/"}, "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "online", "courseWorkload": "PT12H"}, "offers": {"@type": "Offer", "price": 0, "priceCurrency": "INR", "category": "Free"}, "syllabusSections": [{"@type": "Syllabus", "name": "Creating, Reading and Writing"}, {"@type": "Syllabus", "name": "Indexing, Selecting and Assigning"}, {"@type": "Syllabus", "name": "Summary Functions and Maps"}, {"@type": "Syllabus", "name": "Grouping and Sorting"}, {"@type": "Syllabus", "name": "Data Types and Missing Values"}, {"@type": "Syllabus", "name": "Renaming and Combining"}, {"@type": "Syllabus", "name": "How Models Work"}, {"@type": "Syllabus", "name": "Basic Data Exploration"}, {"@type": "Syllabus", "name": "Your First Machine Learning Model"}, {"@type": "Syllabus", "name": "Model Validation"}, {"@type": "Syllabus", "name": "Underfitting and Overfitting"}, {"@type": "Syllabus", "name": "Random Forests"}]}</script>
 <style>
-:root{--bg:#0f1a14;--card:#16241c;--ink:#eef3ee;--mut:#a9b8ad;--y:#f7d664;--rule:#24382b}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-a{color:inherit}.w{max-width:52rem;margin:0 auto;padding:0 16px}
-header{border-bottom:1px solid var(--rule)}header .w{display:flex;align-items:center;gap:.6rem;height:64px}
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1a2233;--mut:#5b6577;--b:#0056d2;--y:#f7d664;--rule:#e2e6ee}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2{font-family:"Plus Jakarta Sans","Inter",system-ui,sans-serif;letter-spacing:-.02em}
+a{color:inherit}.w{max-width:56rem;margin:0 auto;padding:0 16px}
+header{background:#fff;border-bottom:1px solid var(--rule);position:sticky;top:0;z-index:5}header .w{display:flex;align-items:center;gap:.6rem;height:64px}
 header a.b{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.15rem;text-decoration:none;white-space:nowrap}header img{width:30px;height:30px}
-header nav{margin-left:auto;display:flex;gap:1rem;font-size:.95rem}header nav a{text-decoration:none;color:var(--mut)}
-.pill{display:inline-block;margin-top:2.2rem;padding:.2rem .7rem;border:1px solid var(--y);border-radius:99px;color:var(--y);font-size:.85rem;font-weight:600}
-h1{font-size:clamp(1.9rem,5vw,2.8rem);line-height:1.15;margin:.8rem 0}h2{margin-top:2.6rem;font-size:1.35rem}
-.lead{color:var(--mut);font-size:1.12rem;max-width:40rem}
-.facts{display:flex;flex-wrap:wrap;gap:.5rem 1.4rem;margin:1.2rem 0;color:var(--mut);font-size:.95rem}.facts b{color:var(--ink)}
-.btn{display:inline-block;margin-top:.6rem;padding:.8rem 1.4rem;border-radius:.6rem;background:var(--y);color:#14201a;font-weight:800;text-decoration:none}
-ol{list-style:none;padding:0;margin:1rem 0;display:grid;gap:.5rem}
-ol a{display:flex;align-items:center;gap:.8rem;padding:.75rem .9rem;border:1px solid var(--rule);border-radius:.6rem;background:var(--card);text-decoration:none}
-ol a:hover{border-color:var(--y)}.n{flex:none;width:1.9rem;height:1.9rem;display:grid;place-items:center;border-radius:.4rem;background:var(--rule);font-weight:700;font-size:.85rem}
-.v{margin-left:auto;flex:none;font-size:.8rem;color:var(--y)}
-.oth{display:flex;flex-wrap:wrap;gap:.5rem}.oth a{padding:.35rem .75rem;border:1px solid var(--rule);border-radius:99px;font-size:.9rem;text-decoration:none}
-footer{margin-top:3rem;padding:1.6rem 0;border-top:1px solid var(--rule);color:var(--mut);font-size:.9rem}
+header nav{margin-left:auto;display:flex;gap:1.2rem;font-size:.95rem}header nav a{text-decoration:none;color:var(--mut);transition:color .2s}header nav a:hover{color:var(--b)}
+.hero{color:#fff;background:radial-gradient(40rem 20rem at 90% -10%,rgba(247,214,100,.16),transparent 60%),linear-gradient(135deg,#0a1f44,#0b3d91 60%,#0056d2);padding:2.4rem 0 2.8rem}
+.pill{display:inline-block;padding:.2rem .75rem;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);border-radius:99px;font-size:.85rem;font-weight:600}
+h1{font-size:clamp(1.9rem,5vw,2.9rem);line-height:1.12;margin:.8rem 0}h2{margin-top:2.6rem;font-size:1.4rem}
+.lead{color:rgba(255,255,255,.86);font-size:1.12rem;max-width:42rem}
+.facts{display:flex;flex-wrap:wrap;gap:.5rem 1.4rem;margin:1.2rem 0;color:rgba(255,255,255,.8);font-size:.95rem}.facts b{color:var(--y)}
+.btn{display:inline-block;margin-top:.6rem;padding:.85rem 1.5rem;border-radius:.6rem;background:var(--y);color:#0a1f44;font-weight:800;text-decoration:none;transition:transform .2s,box-shadow .2s}.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px -10px rgba(0,0,0,.5)}
+ol{list-style:none;padding:0;margin:1rem 0;display:grid;gap:.6rem}
+ol a{display:flex;align-items:center;gap:.8rem;padding:.8rem 1rem;border:1px solid var(--rule);border-radius:.7rem;background:var(--card);text-decoration:none;box-shadow:0 1px 2px rgba(16,30,64,.05);transition:transform .2s,box-shadow .2s,border-color .2s}
+ol a:hover{border-color:var(--b);transform:translateY(-2px);box-shadow:0 10px 24px -14px rgba(16,30,64,.3)}.n{flex:none;width:2rem;height:2rem;display:grid;place-items:center;border-radius:.5rem;background:#e8f0fe;color:var(--b);font-weight:700;font-size:.85rem}
+.v{margin-left:auto;flex:none;font-size:.8rem;color:var(--b);font-weight:600}
+.oth{display:flex;flex-wrap:wrap;gap:.5rem}.oth a{padding:.4rem .85rem;border:1px solid var(--rule);background:#fff;border-radius:99px;font-size:.9rem;text-decoration:none;transition:border-color .2s,color .2s}.oth a:hover{border-color:var(--b);color:var(--b)}
+footer{margin-top:3rem;padding:1.8rem 0;background:#0a1f44;color:#c9d4ea;font-size:.9rem}
 </style></head>
 <body>
 <header><div class="w"><a class="b" href="../"><img src="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20512%20512%22%3E%3Cpolygon%20points=%22256.0,73.0%20414.5,164.5%20414.5,347.5%20256.0,439.0%2097.5,347.5%2097.5,164.5%22%20fill=%22none%22%20stroke=%22%23F7D664%22%20stroke-width=%2235%22%20stroke-linejoin=%22round%22/%3E%3Cpath%20d=%22M169%20358%20L238%20196%20Q255.5%20154%20273%20196%20L342%20358%20H297%20L255.5%20260%20L214%20358%20Z%22%20fill=%22%23F7D664%22/%3E%3C/svg%3E" alt="">AI Career Lab</a><nav><a href="../#videos">Videos</a><a href="../#roadmaps">Careers</a></nav></div></header>
-<main class="w">
+<section class="hero"><div class="w">
 <span class="pill">Free course · no fees · beginner friendly</span>
 <h1>Pandas and Machine Learning</h1>
 <p class="lead">You learn Pandas for working with tables of data, then build your first machine learning models. Every lesson is short, in simple English, with code you can run right in your browser. Nothing to install.</p>
 <div class="facts"><span><b>12</b> lessons</span><span><b>12</b> video lessons</span><span><b>₹0</b> forever</span><span><b>Free certificate</b> when you pass</span></div>
 <a class="btn" href="../#data">Start the course free →</a>
+</div></section>
+<main class="w">
 <h2>What you will learn</h2>
 <ol><li><a href="../#pd-create"><span class="n">1</span><span>Creating, Reading and Writing</span><span class="v">▶ video</span></a></li><li><a href="../#pd-select"><span class="n">2</span><span>Indexing, Selecting and Assigning</span><span class="v">▶ video</span></a></li><li><a href="../#pd-summary"><span class="n">3</span><span>Summary Functions and Maps</span><span class="v">▶ video</span></a></li><li><a href="../#pd-group"><span class="n">4</span><span>Grouping and Sorting</span><span class="v">▶ video</span></a></li><li><a href="../#pd-missing"><span class="n">5</span><span>Data Types and Missing Values</span><span class="v">▶ video</span></a></li><li><a href="../#pd-combine"><span class="n">6</span><span>Renaming and Combining</span><span class="v">▶ video</span></a></li><li><a href="../#ml-how"><span class="n">7</span><span>How Models Work</span><span class="v">▶ video</span></a></li><li><a href="../#ml-explore"><span class="n">8</span><span>Basic Data Exploration</span><span class="v">▶ video</span></a></li><li><a href="../#ml-first"><span class="n">9</span><span>Your First Machine Learning Model</span><span class="v">▶ video</span></a></li><li><a href="../#ml-validate"><span class="n">10</span><span>Model Validation</span><span class="v">▶ video</span></a></li><li><a href="../#ml-fit"><span class="n">11</span><span>Underfitting and Overfitting</span><span class="v">▶ video</span></a></li><li><a href="../#ml-forest"><span class="n">12</span><span>Random Forests</span><span class="v">▶ video</span></a></li></ol>
 <p style="color:var(--mut);font-size:.95rem">Tip: you can share a single lesson with a short link, like <b>…/aicareerlab/#pandas-1</b> for lesson 1.</p>

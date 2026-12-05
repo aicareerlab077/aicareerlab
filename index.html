@@ -1208,6 +1208,13 @@ body.v4-pg #nav a[aria-current=page]:not(.v6-cur)>span{display:none}
 /* siva: no shortcut key in search; "Sign in" on one line */
 #nav kbd,#nav button kbd{display:none!important}
 #nav-auth{white-space:nowrap!important;flex:none}
+/* career coding tasks: readable code on the dark editor */
+.v5-ex textarea{color:hsl(var(--code-fg,140 20% 92%))!important;caret-color:#f7d664}
+:root[data-theme=light] .v5-ex p code,:root[data-theme=light] .v5-ex h4 code{background:hsl(var(--ink-soft))!important;color:hsl(var(--marker))!important}
+:root:not([data-theme=light]) .v5-ex code{color:hsl(var(--code-fg,140 20% 92%))}
+.v5-ex textarea{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace!important;font-size:13px!important}
+:root[data-theme=light] .v5-chips span{background:hsl(var(--ink-soft))!important;color:hsl(var(--marker))!important;border:1px solid hsl(var(--marker)/.2)!important;font-weight:600}
+:root:not([data-theme=light]) .v5-chips span{color:hsl(var(--code-fg,140 20% 92%))}
 /* ===== Coursera-style top bar ===== */
 #v6-xw,#v6-search{display:none}
 @media (min-width:1024px){

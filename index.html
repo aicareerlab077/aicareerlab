@@ -1937,3 +1937,102 @@ for(let n of ['acl-route','hashchange','popstate'])addEventListener(n,sync)
 sync()
 })()
 </script>
+<!-- Version 6: transitions for the new home ("My lab") and Interview Studio -->
+<style id="v6-lab-motion">
+@media (prefers-reduced-motion: no-preference){
+html.labhome #lab>nav{animation:lmDrop .6s cubic-bezier(.2,.8,.2,1) both}
+#lab .banner{animation:lmRise .8s cubic-bezier(.2,.8,.2,1) .05s both}
+#lab .banner .art svg{animation:lmSpin 38s linear infinite;transform-origin:60% 50%}
+#lab .banner h1 .lm-w{color:inherit;display:inline-block;opacity:0;transform:translateY(.55em) rotate(4deg);filter:blur(6px);animation:lmWord .75s cubic-bezier(.2,.8,.2,1) forwards}
+#lab .banner small,#lab .banner p,#lab .banner .links{opacity:0;animation:lmFade .7s ease forwards}
+#lab .banner small{animation-delay:.15s}#lab .banner p{animation-delay:.75s}#lab .banner .links{animation-delay:.95s}
+#lab .banner::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(600px circle at var(--mx,70%) var(--my,40%),rgba(158,245,222,.16),transparent 45%);transition:background .2s}
+#lab .quick a{opacity:0;animation:lmRise .6s cubic-bezier(.2,.8,.2,1) forwards;transition:transform .25s,box-shadow .25s}
+#lab .quick a:nth-child(1){animation-delay:1.05s}#lab .quick a:nth-child(2){animation-delay:1.15s}#lab .quick a:nth-child(3){animation-delay:1.25s}
+#lab .quick a:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(40,30,120,.14);text-decoration:none}
+#lab .tile,#iv .ic{opacity:0;transform:translateY(26px) scale(.97);transition:opacity .55s ease,transform .55s cubic-bezier(.2,.8,.2,1),border-color .2s,box-shadow .25s}
+#lab .tile.lm-on,#iv .ic.lm-on{opacity:1;transform:none}
+#lab .tile{position:relative;overflow:hidden;transform-style:preserve-3d}
+#lab .tile.lm-on:hover{box-shadow:0 22px 44px rgba(40,30,120,.16)}
+#lab .tile::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .25s;background:radial-gradient(260px circle at var(--tx,50%) var(--ty,50%),rgba(88,65,235,.13),transparent 60%)}
+#lab .tile:hover::before{opacity:1}
+#lab .tile svg{transition:transform .5s cubic-bezier(.2,.8,.2,1)}#lab .tile:hover svg{transform:scale(1.04)}
+#lab .bar h2,#iv h1{position:relative;display:inline-block}
+#lab .bar h2::after{content:"";position:absolute;left:0;bottom:-6px;height:4px;width:100%;border-radius:4px;background:linear-gradient(90deg,#5841eb,#3fd8b4);transform:scaleX(0);transform-origin:left;animation:lmLine .9s cubic-bezier(.65,0,.35,1) 1.2s forwards}
+#study:not([hidden]){animation:lmRise .45s cubic-bezier(.2,.8,.2,1) both}
+#lab progress{transition:all .8s}
+html.mock #iv .banner2{animation:lmRise .7s cubic-bezier(.2,.8,.2,1) both;position:relative;overflow:hidden}
+html.mock #iv .banner2::after{content:"";position:absolute;width:420px;height:420px;right:-120px;top:-160px;border-radius:50%;background:radial-gradient(circle,rgba(170,246,223,.35),transparent 65%);animation:lmFloat 7s ease-in-out infinite alternate}
+html.mock #iv>.flex{animation:lmFade .6s ease .25s both}
+#room[open]{animation:lmPop .38s cubic-bezier(.2,.9,.3,1.2) both}
+#room[open]::backdrop{animation:lmFade .3s ease both}
+#room .report{animation:lmRise .5s cubic-bezier(.2,.8,.2,1) both}
+#room #micIV.hot{animation:lmPulse 1.2s ease-in-out infinite}
+.lm-ripple{position:absolute;border-radius:50%;transform:scale(0);background:currentColor;opacity:.25;pointer-events:none;animation:lmRipple .6s ease-out forwards}
+#lab button,#lab .pill,#iv button,#room button{position:relative;overflow:hidden;transition:transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .2s}
+#lab .pill:hover{box-shadow:0 10px 28px rgba(63,216,180,.45);text-decoration:none}
+#labback,#focuslab{animation:lmRise .5s cubic-bezier(.2,.8,.2,1) .3s both;transition:transform .2s}
+#labback:hover,#focuslab:hover{transform:translateY(-3px)}
+}
+@keyframes lmRise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@keyframes lmDrop{from{opacity:0;transform:translateY(-16px)}to{opacity:1;transform:none}}
+@keyframes lmFade{from{opacity:0}to{opacity:1}}
+@keyframes lmWord{to{opacity:1;transform:none;filter:none}}
+@keyframes lmSpin{to{transform:rotate(360deg)}}
+@keyframes lmLine{to{transform:scaleX(1)}}
+@keyframes lmFloat{to{transform:translate(-60px,50px) scale(1.15)}}
+@keyframes lmPop{from{opacity:0;transform:translateY(24px) scale(.94)}to{opacity:1;transform:none}}
+@keyframes lmPulse{0%,100%{box-shadow:0 0 0 0 rgba(178,34,69,.55)}50%{box-shadow:0 0 0 12px rgba(178,34,69,0)}}
+@keyframes lmRipple{to{transform:scale(2.6);opacity:0}}
+</style>
+<script id="v6-lab-motion-js">
+(function(){
+"use strict";
+var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches,fine=matchMedia("(hover:hover) and (pointer:fine)").matches;
+var lab=document.getElementById("lab"),iv=document.getElementById("iv");if(!lab||!iv)return;
+var io="IntersectionObserver" in window&&!reduce?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("lm-on");io.unobserve(e.target)}})},{rootMargin:"0px 0px -6% 0px"}):null;
+function cards(root,sel){root.querySelectorAll(sel).forEach(function(c,i){if(c.__lm)return;c.__lm=1;
+  if(!io){c.classList.add("lm-on");return}
+  var r=c.getBoundingClientRect();c.style.transitionDelay=(r.top<innerHeight?Math.min(i,8)*70+(root===lab?350:150):(i%3)*80)+"ms";
+  io.observe(c);setTimeout(function(){c.style.transitionDelay=""},1600)})}
+/* headline words fly in one by one */
+function words(h){if(!h||h.__lm||reduce)return;h.__lm=1;var n=0;
+  (function walk(el){[].slice.call(el.childNodes).forEach(function(x){
+    if(x.nodeType===3){var f=document.createDocumentFragment();x.textContent.split(/(\s+)/).forEach(function(w){if(!w)return;if(/^\s+$/.test(w)){f.appendChild(document.createTextNode(w));return}
+      var s=document.createElement("span");s.className="lm-w";s.textContent=w;s.style.animationDelay=(.2+n++*.09)+"s";f.appendChild(s)});x.replaceWith(f)}
+    else if(x.nodeType===1&&x.tagName!=="BR")walk(x)})})(h)}
+function labPass(){
+  if(!document.documentElement.classList.contains("labhome"))return;
+  words(lab.querySelector(".banner h1"));
+  var sm=lab.querySelector(".banner small");if(sm&&!sm.__lm){sm.__lm=1;if(!reduce){var mm=sm.innerHTML.match(/(\d+) videos/);if(mm){var end=+mm[1],t0=performance.now();(function st(t){var k=Math.min(1,(t-t0)/1200),v=Math.round(end*(1-Math.pow(1-k,3)));sm.innerHTML=sm.innerHTML.replace(/\d+ videos/,v+" videos");if(k<1)requestAnimationFrame(st)})(t0)}}}
+  cards(lab,".tile");
+  var b=lab.querySelector(".banner");if(b&&fine&&!b.__lm){b.__lm=1;b.addEventListener("mousemove",function(e){var r=b.getBoundingClientRect();b.style.setProperty("--mx",(e.clientX-r.left)+"px");b.style.setProperty("--my",(e.clientY-r.top)+"px");
+    var a=b.querySelector(".art");if(a)a.style.transform="translate("+((e.clientX-r.left)/r.width-.5)*-24+"px,"+((e.clientY-r.top)/r.height-.5)*-18+"px)"})}
+}
+function ivPass(){if(!document.documentElement.classList.contains("mock"))return;cards(iv,".ic")}
+var q=0;function pass(){if(q)return;q=requestAnimationFrame(function(){q=0;labPass();ivPass()})}
+new MutationObserver(pass).observe(lab,{childList:true,subtree:true});
+new MutationObserver(pass).observe(iv,{childList:true,subtree:true});
+new MutationObserver(pass).observe(document.documentElement,{attributes:true,attributeFilter:["class"]});
+pass();
+/* score number counts up in Interview Studio */
+var fb=document.getElementById("feedbackIV");if(fb&&!reduce)new MutationObserver(function(){var s=fb.querySelector(".score");if(s&&!s.__lm){s.__lm=1;var m=s.textContent.match(/^(\d+)\/100/);if(!m)return;var end=+m[1],rest=s.textContent.slice(m[0].length),t0=performance.now();
+  (function st(t){var k=Math.min(1,(t-t0)/900);s.textContent=Math.round(end*(1-Math.pow(1-k,3)))+"/100"+rest;if(k<1)requestAnimationFrame(st)})(t0)}}).observe(fb,{childList:true});
+if(reduce)return;
+/* cards tilt toward the mouse, with a light that follows it */
+if(fine)document.addEventListener("mousemove",function(e){var t=e.target.closest&&e.target.closest("#lab .tile.lm-on");
+  document.querySelectorAll("#lab .tile.lm-tilt").forEach(function(x){if(x!==t){x.classList.remove("lm-tilt");x.style.transform=""}});
+  if(!t)return;var r=t.getBoundingClientRect(),dx=(e.clientX-r.left)/r.width,dy=(e.clientY-r.top)/r.height;t.classList.add("lm-tilt");
+  t.style.setProperty("--tx",dx*100+"%");t.style.setProperty("--ty",dy*100+"%");
+  t.style.transform="perspective(900px) rotateX("+((.5-dy)*7)+"deg) rotateY("+((dx-.5)*9)+"deg) translateY(-4px)"},{passive:true});
+/* magnetic buttons */
+if(fine)document.addEventListener("mousemove",function(e){var b=e.target.closest&&e.target.closest("#lab .pill,#lab nav button,#iv .primary");
+  document.querySelectorAll(".lm-mag").forEach(function(x){if(x!==b){x.classList.remove("lm-mag");x.style.transform=""}});
+  if(!b)return;var r=b.getBoundingClientRect();b.classList.add("lm-mag");b.style.transform="translate("+(e.clientX-r.left-r.width/2)*.18+"px,"+(e.clientY-r.top-r.height/2)*.25+"px)"},{passive:true});
+/* ripple on press */
+document.addEventListener("pointerdown",function(e){var b=e.target.closest&&e.target.closest("#lab button,#lab .pill,#lab .quick a,#iv button,#room button");if(!b)return;
+  var r=b.getBoundingClientRect(),d=Math.max(r.width,r.height),s=document.createElement("span");s.className="lm-ripple";
+  s.style.cssText="width:"+d+"px;height:"+d+"px;left:"+(e.clientX-r.left-d/2)+"px;top:"+(e.clientY-r.top-d/2)+"px";
+  if(getComputedStyle(b).position==="static")b.style.position="relative";b.appendChild(s);setTimeout(function(){s.remove()},650)},{passive:true});
+})();
+</script>
